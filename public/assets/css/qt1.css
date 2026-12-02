@@ -1,0 +1,54 @@
+/* Reference-style test page (/quote-test/). Loaded after the normal page styles. Mobile first. */
+.sip.qt{background:#eef7f0}
+.sip.qt .top{border-bottom:0;box-shadow:0 2px 10px rgba(30,47,70,.08)}
+.sip.qt .qt-hero{background:transparent;padding:22px 0 6px;text-align:center}
+.sip.qt .qt-hero .fwrap{max-width:560px;margin:0 auto;padding:0 18px}
+.sip.qt .qt-hero h1{color:var(--ink);font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:0 0 10px}
+.sip.qt .qt-hero h1 .qt-accent{color:#e08a00}
+.sip.qt .qt-hero .sub{color:var(--mute);font-size:clamp(16px,4.4vw,19px);margin:0 auto;max-width:480px}
+
+/* progress: six pills, one per step (the form's own bar is hidden) */
+.sip.qt .qt-prog{max-width:560px;margin:18px auto 0;padding:0 18px;text-align:center}
+.sip.qt .qt-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sip.qt .qt-bar i{display:block;height:10px;border-radius:99px;background:#cfe3d4;transition:background .3s ease}
+.sip.qt .qt-bar i.on{background:var(--blue)}
+.sip.qt .qt-step{margin:10px 0 0;font-size:17px;color:var(--ink2);font-weight:600}
+.sip.qt .qt-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin:0 0 14px}
+.sip.qt .qt-logos img{height:30px;width:auto;max-width:90px;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.sip.qt .qt-bar i{transition:none}}
+
+/* cards */
+.sip.qt .qt-gate .fwrap,.sip.qt .qt-formsec .fwrap{max-width:560px;margin:0 auto;padding:0 18px}
+.sip.qt .qt-card{background:#fff;border-radius:22px;box-shadow:0 8px 26px rgba(16,43,69,.12);padding:26px 20px 24px;margin-top:16px;text-align:center}
+.sip.qt .qt-card h2{font-size:clamp(21px,5.6vw,26px);color:var(--ink2);margin:0 0 14px;font-weight:600}
+.sip.qt .qt-card p{font-size:16.5px;line-height:1.6;color:var(--mute);margin:0 0 22px}
+.sip.qt .qt-card p a{color:var(--ink2);text-decoration:underline}
+.sip.qt .qt-start{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:0 22px 0 40px;border:0;border-radius:99px;background:#102B45;color:#fff;font:700 21px/1.2 "Inter",system-ui,sans-serif;cursor:pointer}
+.sip.qt .qt-start span{flex:1;text-align:center}
+.sip.qt .qt-start:hover{background:#1b4468}
+.sip.qt .qt-start:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sip.qt .qt-formsec{padding:0 0 36px}
+.sip.qt .qt-formsec[hidden],.sip.qt .qt-gate[hidden]{display:none!important}
+.sip.qt .qt-formsec .sip-form{background:#fff;border-radius:22px;box-shadow:0 8px 26px rgba(16,43,69,.12);padding:22px 18px;margin-top:16px}
+.sip.qt .qt-formsec .fhead{text-align:left;margin-bottom:18px}
+
+/* the form's own progress bar is replaced by the page's */
+.sip.qt .sip-form .vmform-progress-bar-container{display:none!important}
+
+/* green pill buttons (the live pages use gold) */
+.sip.qt .sip-form .vmform-actions .vmform-button{background:var(--blue)!important;color:#fff!important;box-shadow:none!important;border-radius:99px!important;min-height:62px!important;font-size:21px!important}
+.sip.qt .sip-form .vmform-actions .vmform-button:active{transform:none;box-shadow:none!important;background:var(--blue-d)!important}
+.sip.qt .sip-form .vmform-actions .vmform-button-prev{background:transparent!important;color:var(--mute)!important;border-radius:8px!important;min-height:44px!important;font-size:16px!important}
+
+/* step 2 (employment): two big tap buttons; Continue is hidden because a tap moves on */
+.sip.qt .qt-tap{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 4px}
+.sip.qt .qt-tap button{min-height:60px;border:2px solid #102B45;border-radius:99px;background:#fff;color:#102B45;font:700 19px/1.2 "Inter",system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.sip.qt .qt-tap button:hover,.sip.qt .qt-tap button:focus-visible{background:var(--sky);outline:0}
+.sip.qt .qt-tap button.on{background:#102B45;color:#fff}
+@media (min-width:520px){.sip.qt .qt-tap{grid-template-columns:1fr 1fr}}
+
+/* show the wordmark on phones too (the live header hides it to make room for its button, which this page does not have) */
+.sip.qt .se-wt{display:block!important}
+
+/* the tiles carry the value; hide the underlying select */
+.sip.qt .vmform-field-key-employment_status .vmform-control{display:none!important}

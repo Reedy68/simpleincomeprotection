@@ -67,7 +67,26 @@ export default {
 function liveHostList(env) { return (env.LIVE_HOSTS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean); }
 
 function isTestRequest(url, env) {
-  return url.searchParams.get('vmtest') === '1' || env.FORCE_TEST === '1' || !liveHostList(env).includes(url.hostname.toLowerCase());
+  return url.searchParams.get('vmtest') === '1' || env.FORCE_TEST === '1' || !liveHostList(env).includes(url.hostname.toLowerCase()) || isQuoteTestOnly(url, env);
+}
+
+// The hidden reference-style test page (/quote-test/) always sends TEST leads, even on the live hostname, unless the
+// variable QT_LIVE is set to "1" (an owner decision, not set).
+function isQuoteTestOnly(url, env) { return url.pathname.startsWith('/quote-test/') && env.QT_LIVE !== '1'; }
+
+// VM's reply carries the site's thank-you addresses (set at VM). The test page has its own, so conversion tags on the
+// live thank-you pages cannot fire for it. Only used for posts from /quote-test/.
+export function quoteTestReply(text) {
+  try {
+    const o = JSON.parse(text);
+    if (o && typeof o.redirect === 'string') {
+      // keep the query, and make it relative so a preview host stays on itself
+      const u = new URL(o.redirect, 'https://x.invalid');
+      const m = u.pathname.match(/^\/thank-you(-2)?\/?$/);
+      if (m) o.redirect = '/quote-test/thank-you' + (m[1] || '') + '/' + u.search + u.hash;
+    }
+    return JSON.stringify(o);
+  } catch (e) { return text; }
 }
 
 function testPage(res) {
@@ -114,7 +133,8 @@ async function leadSubmit(request, env, url, ctx) {
   const failedUrl = env.FAILED_URL || '/failed/';
   const isLiveHost = liveHostList(env).includes(url.hostname.toLowerCase());
   const forcedTest = url.searchParams.get('vmtest') === '1' || env.FORCE_TEST === '1';
-  const isTest = forcedTest || !isLiveHost;
+  const isQuoteTest = url.pathname.startsWith('/quote-test/');
+  const isTest = forcedTest || !isLiveHost || isQuoteTestOnly(url, env);
   const mode = isTest ? 'test' : 'live';
 
   const isValidate = params.has('vmform_validate');
@@ -166,7 +186,7 @@ async function leadSubmit(request, env, url, ctx) {
       return json(out, 200, { 'x-lead-mode': mode });
     }
     if (res.status >= 200 && res.status < 300 && parsed && typeof parsed === 'object') {
-      return new Response(text, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-lead-mode': mode } });
+      return new Response(isQuoteTest ? quoteTestReply(text) : text, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-lead-mode': mode } });
     }
     return json({ status: 'warning', message: '', field_errors: [], redirect: failedUrl }, 200, { 'x-lead-mode': mode });
   } catch (e) {
