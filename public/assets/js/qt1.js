@@ -13,8 +13,7 @@
 
   function setStep(n) {
     if (txt) txt.textContent = 'Step ' + n + ' of ' + TOTAL;
-    if (fill) fill.style.width = (n / TOTAL * 100) + '%';
-    var bar = fill && fill.parentNode; if (bar) bar.setAttribute('aria-valuenow', String(n));
+    if (fill) { fill.setAttribute('aria-valuenow', String(n)); var pills = fill.children; for (var k = 0; k < pills.length; k++) pills[k].className = k < n ? 'on' : ''; }
     for (var i = 1; i <= TOTAL; i++) root.classList.toggle('qt-s' + i, i === n);
   }
   function activeFormStep() {
@@ -39,28 +38,28 @@
   var steps = document.querySelector('.vmform-steps');
   if (steps) new MutationObserver(sync).observe(steps, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
-  // employment: tap to move on (the select stays in the form and carries the value)
+  // employment: two tiles, Self-employed first; Employed is pre-selected as on the reference. The select stays in the form and carries the value; Continue is used as normal.
   function addTaps() {
     var sel = document.querySelector('select[name="employment_status"]');
     if (!sel || sel.getAttribute('data-qt')) return;
     sel.setAttribute('data-qt', '1');
     var box = document.createElement('div'); box.className = 'qt-tap'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Employment status');
-    var opts = sel.options;
-    for (var i = 0; i < opts.length; i++) (function (o) {
-      if (!o.value) return;
+    var opts = [].slice.call(sel.options).filter(function (o) { return o.value; });
+    opts.sort(function (x, y) { return (y.value === 'self_employed') - (x.value === 'self_employed'); });
+    function choose(o, b) {
+      sel.value = o.value;
+      if (window.jQuery) window.jQuery(sel).trigger('change'); else sel.dispatchEvent(new Event('change', { bubbles: true }));
+      var all = box.querySelectorAll('button'); for (var j = 0; j < all.length; j++) { all[j].classList.toggle('on', all[j] === b); all[j].setAttribute('aria-pressed', all[j] === b ? 'true' : 'false'); }
+    }
+    var pre = null;
+    opts.forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = o.text; b.setAttribute('data-v', o.value);
-      b.addEventListener('click', function () {
-        sel.value = o.value;
-        if (window.jQuery) window.jQuery(sel).trigger('change'); else sel.dispatchEvent(new Event('change', { bubbles: true }));
-        var all = box.querySelectorAll('button'); for (var j = 0; j < all.length; j++) all[j].classList.toggle('on', all[j] === b);
-        var next = document.querySelector('.vmform-actions .vmform-button-next, button[name="vmform_next"]');
-        // the form's Continue button listens for mousedown, not click
-        if (next) { if (window.jQuery) window.jQuery(next).trigger('mousedown'); else next.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true })); }
-      });
-      box.appendChild(b);
-    })(opts[i]);
+      b.addEventListener('click', function () { choose(o, b); });
+      box.appendChild(b); if (o.value === 'employed') pre = [o, b];
+    });
     var ctl = sel.closest('.vmform-control');
     if (ctl && ctl.parentNode) ctl.parentNode.insertBefore(box, ctl);
+    if (pre) choose(pre[0], pre[1]);
   }
   addTaps();
   new MutationObserver(addTaps).observe(document.body, { childList: true, subtree: true });

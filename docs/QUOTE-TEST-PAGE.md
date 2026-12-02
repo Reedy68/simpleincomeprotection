@@ -10,3 +10,10 @@ A hidden test page that copies the layout and flow of a competitor's quote page 
 - No Google Tag Manager on these pages and the form's Google event is renamed `qt_form_submit_success`, so no tag on the live site can fire from them. The cookie banner is the site's normal one.
 - Change `SHOW_INSURER_LOGOS` in the generator only if the owner confirms the right to show insurer logos.
 - Browser cache: scripts are cached for a day, so give a changed `vmcfg-qt1.js`, `qt1.js` or `qt1.css` a new file name (and update the generator) before it goes live.
+
+## Version 2 (2 Dec 2026, owner request: same step sequence as the reference, keep Life's helpers)
+- Journey: gate (step 1) > employment (Self-employed first, Employed pre-selected, Continue used, no auto-advance) > cover amount + term > date of birth + postcode/house box (auto address) > name > phone + email > submit. "Step n of 6" with six pills, Back button on steps 2 onward.
+- Added from Life (copied, colours and test label changed): `sip-address-auto-v1.js` (two-box postcode + house number/name, picks the address) and `sip-form-help-v1.js` (email "Did you mean?", phone/postcode tidy; `telephone_1` added for IP).
+- Insurer logos: the site's own four images in a row above the heading.
+- Our form fields, labels, consent wording, VM ids and disclaimer unchanged. Test leads only, own thank-you, no GTM.
+- Tested locally with a stubbed address lookup and the mock broker: full run ends on /quote-test/thank-you/.
