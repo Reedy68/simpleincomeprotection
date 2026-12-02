@@ -121,6 +121,7 @@ if (/googletagmanager\.com\/gtm|GTM-P2MH4BCL/.test(page.replace(newForm, ''))) t
 
 newForm = newForm.replace('vmform-apply-address-lookup vmform-apply-address-lookup-postcode', 'vmform-apply-address-lookup vmform-apply-address-lookup-postcode vmform-apply-address-lookup-allow-manually');
 if (!newForm.includes('allow-manually')) throw new Error('postcode class not set');
+newForm = newForm.replace('placeholder="Enter Your Postcode"', 'placeholder="Postcode"').replace('data-vm-placeholder="Enter Your Postcode"', 'data-vm-placeholder="Postcode"');
 // Back button: the captured page has none (the plugin only renders it when the setting was on); the plugin shows and hides it by this class.
 newForm = newForm.replace(/(<button id="vmform_submit_btn"[\s\S]*?<\/button>)/, '$1<button type="button" name="vmform_back" value="1" class="vmform-button vmform-button-back vmform-button-prev" style="display:none"><span class="vmform-button-text">Back</span></button>');
 if (!newForm.includes('vmform-button-back')) throw new Error('back button not added');
