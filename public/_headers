@@ -22,3 +22,5 @@
   Cache-Control: public, max-age=2592000
 /failed/*
   X-Robots-Tag: noindex
+/quote-test/*
+  X-Robots-Tag: noindex, nofollow
