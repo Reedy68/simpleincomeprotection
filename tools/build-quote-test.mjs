@@ -116,7 +116,7 @@ page = page
   .replace(/<script>\(function\(\)\{var done=0[\s\S]*?<\/script>/, '')            // the GTM loader
   .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com[^>]*><\/iframe><\/noscript>/, '')
   .replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + CFG_NAME)
-  .replace('</head>', '<link rel="stylesheet" href="/assets/css/qt1.css"><script defer src="/assets/js/qt1.js"></script></head>');
+  .replace('</head>', '<link rel="stylesheet" href="/assets/css/qt4.css"><script defer src="/assets/js/qt2.js"></script></head>');
 if (/googletagmanager\.com\/gtm|GTM-P2MH4BCL/.test(page.replace(newForm, ''))) throw new Error('GTM still referenced');
 
 newForm = newForm.replace('vmform-apply-address-lookup vmform-apply-address-lookup-postcode', 'vmform-apply-address-lookup vmform-apply-address-lookup-postcode vmform-apply-address-lookup-allow-manually');
@@ -133,9 +133,9 @@ page = page.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v
 const heroStart = page.indexOf('<div class="fhero">');
 const heroEnd = page.indexOf('<div class="fsec">');
 if (heroStart < 0 || heroEnd < 0) throw new Error('hero not found');
-const hero = `<div class="qt-hero"><div class="fwrap"><div class="qt-logos" aria-label="Insurers we compare">${["Liverpool-Victoria-300x176.jpg","legalgeneral.png","Zurich_Insurance-300x188.png","Aviva_Logo-300x216.png"].map(f => `<img src="/wp-content/uploads/2026/06/${f}" alt="" width="90" height="34" decoding="async">`).join("")}</div><h1>Your Free Income Protection <span class="qt-accent">Quote</span></h1><p class="sub">Answer a few quick questions to compare your income protection options.</p></div></div>
+const hero = `<div class="qt-hero"><div class="fwrap"><div class="qt-logos" aria-label="Insurers we compare">${["Liverpool-Victoria-300x176.jpg","legalgeneral.png","Zurich_Insurance-300x188.png","Aviva_Logo-300x216.png"].map(f => `<img src="/wp-content/uploads/2026/06/${f}" alt="" width="120" height="80" decoding="async">`).join("")}</div><h1>Compare Income Protection Quotes &amp; <span class="qt-accent">Protect Your Pay</span></h1><p class="sub">Protect your income if illness or injury stops you from working. Compare plans now.</p></div></div>
 <div class="qt-prog"><div class="qt-bar" id="qt-fill" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" aria-labelledby="qt-step"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><p class="qt-step" id="qt-step" aria-live="polite">Step 1 of 6</p></div>
-<div class="qt-gate" id="qt-gate"><div class="fwrap"><div class="qt-card"><h2>Start your free quote</h2><p>It takes a few short questions, it is free to use, and there is no obligation. We use cookies as set out in our <a href="/cookie-policy/">Cookie Policy</a>; you choose which to allow in the cookie banner.</p><button type="button" class="qt-start" id="qt-start"><span>Get started</span><svg viewBox="0 0 12 14" width="14" height="16" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></button></div></div></div>
+<div class="qt-gate" id="qt-gate"><div class="fwrap"><div class="qt-card"><h2>Let&rsquo;s Get Started 🎉</h2><p>It takes a few short questions, it is free to use, and there is no obligation. We use cookies as set out in our <a href="/cookie-policy/">Cookie Policy</a>; you choose which to allow in the cookie banner.</p><button type="button" class="qt-start" id="qt-start"><span>Start Your Quote</span><svg viewBox="0 0 12 14" width="14" height="16" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></button></div></div></div>
 `;
 page = page.slice(0, heroStart) + hero + page.slice(heroEnd);
 page = page.replace('<div class="fsec">', '<div class="fsec qt-formsec" id="qt-formsec" hidden>').replace('<div class="sip" id="top">', '<div class="sip qt" id="top">');

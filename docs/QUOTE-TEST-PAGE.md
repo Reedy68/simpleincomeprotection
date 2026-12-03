@@ -9,7 +9,7 @@ A hidden test page that copies the layout and flow of a competitor's quote page 
 - Own thank-you addresses: VM's reply names `/thank-you/` and `/thank-you-2/` (set at VM for the site); for posts from `/quote-test/` the Worker rewrites the redirect to `/quote-test/thank-you/` and `/quote-test/thank-you-2/`.
 - No Google Tag Manager on these pages and the form's Google event is renamed `qt_form_submit_success`, so no tag on the live site can fire from them. The cookie banner is the site's normal one.
 - Change `SHOW_INSURER_LOGOS` in the generator only if the owner confirms the right to show insurer logos.
-- Browser cache: scripts are cached for a day, so give a changed `vmcfg-qt1.js`, `qt1.js` or `qt1.css` a new file name (and update the generator) before it goes live.
+- Browser cache: scripts are cached for a day, so give a changed `vmcfg-qt1.js`, `qt2.js` or `qt1.css` a new file name (and update the generator) before it goes live.
 
 ## Version 2 (2 Dec 2026, owner request: same step sequence as the reference, keep Life's helpers)
 - Journey: gate (step 1) > employment (Self-employed first, Employed pre-selected, Continue used, no auto-advance) > cover amount + term > date of birth + postcode/house box (auto address) > name > phone + email > submit. "Step n of 6" with six pills, Back button on steps 2 onward.

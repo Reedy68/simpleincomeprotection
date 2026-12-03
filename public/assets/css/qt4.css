@@ -1,0 +1,121 @@
+/* Reference-style test page (/quote-test/). Loaded after the normal page styles. Mobile first. */
+.sip.qt{background:#eef7f0}
+.sip.qt .top{border-bottom:0;box-shadow:0 2px 10px rgba(30,47,70,.08)}
+.sip.qt .qt-hero{background:transparent;padding:22px 0 6px;text-align:center}
+.sip.qt .qt-hero .fwrap{max-width:560px;margin:0 auto;padding:0 18px}
+.sip.qt .qt-hero h1{color:var(--ink);font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:0 0 10px}
+.sip.qt .qt-hero h1 .qt-accent{color:#e08a00}
+.sip.qt .qt-hero .sub{color:var(--mute);font-size:clamp(16px,4.4vw,19px);margin:0 auto;max-width:480px}
+
+/* progress: six pills, one per step (the form's own bar is hidden) */
+.sip.qt .qt-prog{max-width:560px;margin:18px auto 0;padding:0 18px;text-align:center}
+.sip.qt .qt-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sip.qt .qt-bar i{display:block;height:10px;border-radius:99px;background:#cfe3d4;transition:background .3s ease}
+.sip.qt .qt-bar i.on{background:var(--blue)}
+.sip.qt .qt-step{margin:10px 0 0;font-size:17px;color:var(--ink2);font-weight:600}
+.sip.qt .qt-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:8px;margin:0 0 16px}
+.sip.qt .qt-logos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.sip.qt .qt-bar i{transition:none}}
+
+/* cards */
+.sip.qt .qt-gate .fwrap,.sip.qt .qt-formsec .fwrap{max-width:560px;margin:0 auto;padding:0 18px}
+.sip.qt .qt-card{background:#fff;border-radius:22px;box-shadow:0 8px 26px rgba(16,43,69,.12);padding:26px 20px 24px;margin-top:16px;text-align:center}
+.sip.qt .qt-card h2{font-size:clamp(21px,5.6vw,26px);color:var(--ink2);margin:0 0 14px;font-weight:600}
+.sip.qt .qt-card p{font-size:16.5px;line-height:1.6;color:var(--mute);margin:0 0 22px}
+.sip.qt .qt-card p a{color:var(--ink2);text-decoration:underline}
+.sip.qt .qt-start{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:0 22px 0 40px;border:0;border-radius:99px;background:#102B45;color:#fff;font:700 21px/1.2 "Inter",system-ui,sans-serif;cursor:pointer}
+.sip.qt .qt-start span{flex:1;text-align:center}
+.sip.qt .qt-start:hover{background:#1b4468}
+.sip.qt .qt-start:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sip.qt .qt-formsec{padding:0 0 36px}
+.sip.qt .qt-formsec[hidden],.sip.qt .qt-gate[hidden]{display:none!important}
+.sip.qt .qt-formsec .sip-form{background:#fff;border-radius:22px;box-shadow:0 8px 26px rgba(16,43,69,.12);padding:22px 18px;margin-top:16px}
+.sip.qt .qt-formsec .fhead{text-align:left;margin-bottom:18px}
+
+/* the form's own progress bar is replaced by the page's */
+.sip.qt .sip-form .vmform-progress-bar-container{display:none!important}
+
+/* green pill buttons (the live pages use gold) */
+.sip.qt .sip-form .vmform-actions .vmform-button{background:var(--blue)!important;color:#fff!important;box-shadow:none!important;border-radius:99px!important;min-height:62px!important;font-size:21px!important}
+.sip.qt .sip-form .vmform-actions .vmform-button:active{transform:none;box-shadow:none!important;background:var(--blue-d)!important}
+.sip.qt .sip-form .vmform-actions .vmform-button-prev{background:transparent!important;color:var(--mute)!important;border-radius:8px!important;min-height:44px!important;font-size:16px!important}
+
+/* step 2 (employment): two big tap buttons; Continue is hidden because a tap moves on */
+.sip.qt .qt-tap{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 4px}
+.sip.qt .qt-tap button{min-height:60px;border:2px solid #102B45;border-radius:99px;background:#fff;color:#102B45;font:700 19px/1.2 "Inter",system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.sip.qt .qt-tap button:hover,.sip.qt .qt-tap button:focus-visible{background:var(--sky);outline:0}
+.sip.qt .qt-tap button.on{background:#102B45;color:#fff}
+@media (min-width:520px){.sip.qt .qt-tap{grid-template-columns:1fr 1fr}}
+
+/* show the wordmark on phones too (the live header hides it to make room for its button, which this page does not have) */
+.sip.qt .se-wt{display:block!important}
+
+/* the tiles carry the value; hide the underlying select */
+.sip.qt .vmform-field-key-employment_status .vmform-control{display:none!important}
+
+/* v3: stronger contrast (owner: too light) */
+.sip.qt{background:#d9ede0}
+.sip.qt .qt-hero .sub{color:var(--ink)}
+.sip.qt .qt-bar i{background:#a9cdb2}
+.sip.qt .qt-step{color:var(--ink);font-weight:700}
+.sip.qt .qt-card,.sip.qt .qt-formsec .sip-form{border:2px solid #102B45;box-shadow:0 10px 28px rgba(16,43,69,.28)}
+.sip.qt .qt-card p{color:var(--ink)}
+.sip.qt .qt-card h2{color:#102B45;font-weight:800}
+.sip.qt .qt-ico{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:-46px auto 12px;border-radius:50%;background:var(--blue);color:var(--blue);border:4px solid #fff;box-shadow:0 4px 12px rgba(16,43,69,.3)}
+.sip.qt .qt-ico svg{color:#fff;filter:none}
+.sip.qt .qt-card{margin-top:44px}
+.sip.qt main,.sip.qt .qt-hero,.sip.qt .qt-prog,.sip.qt .qt-gate,.sip.qt .qt-formsec{background:#d9ede0}
+.sip.qt .qt-gate{padding-bottom:36px}
+.sip.qt .qt-hero,.sip.qt .qt-prog,.sip.qt .qt-gate,.sip.qt .qt-formsec{max-width:none;margin:0;padding-left:0;padding-right:0}
+.sip.qt .qt-prog{padding:18px 18px 6px}
+.sip.qt .qt-prog>*{max-width:560px;margin-left:auto;margin-right:auto}
+.sip.qt .qt-gate{padding-top:6px}
+
+/* v4: follow the reference's look (owner, 2 Dec 2026): light grey page, navy-blue headline with red accent, bordered bar, blue button */
+.sip.qt,.sip.qt main,.sip.qt .qt-hero,.sip.qt .qt-prog,.sip.qt .qt-gate,.sip.qt .qt-formsec{background:#f4f5f7}
+.sip.qt .qt-hero h1{color:#285073;font-weight:700}
+.sip.qt .qt-hero h1 .qt-accent{color:#ff0000}
+.sip.qt .qt-hero .sub{color:#285073}
+.sip.qt .qt-bar{display:block;height:20px;border:2px solid #285073;border-radius:4px;background:#e6e8ec;overflow:hidden;position:relative}
+.sip.qt .qt-bar i{display:none}
+.sip.qt .qt-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--qt-pct,16.667%);background:#0b75ae;transition:width .3s ease}
+.sip.qt .qt-step{color:#285073;font-weight:400}
+.sip.qt .qt-card,.sip.qt .qt-formsec .sip-form{border:0;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.sip.qt .qt-card h2{color:#285073;font-weight:400}
+.sip.qt .qt-card p{color:#285073}
+.sip.qt .qt-start,.sip.qt .sip-form .vmform-actions .vmform-button{background:#0b75ae!important;border-radius:10px!important}
+.sip.qt .qt-start:hover{background:#095f8e!important}
+.sip.qt .qt-tap button{border-color:#0b75ae;color:#0b75ae;border-radius:10px}
+.sip.qt .qt-tap button.on{background:#0b75ae;color:#fff}
+.sip.qt .sip-form .vmform-actions .vmform-button-back,.sip.qt .sip-form .vmform-actions .vmform-button-prev{background:transparent!important;color:#285073!important}
+
+/* v5: keep the reference's premise but make it ours: wider, smaller two-line headline, warm off-white page, green pills and buttons, top-accent cards */
+.sip.qt,.sip.qt main,.sip.qt .qt-hero,.sip.qt .qt-prog,.sip.qt .qt-gate,.sip.qt .qt-formsec{background:#f8f7f2}
+.sip.qt .qt-hero .fwrap,.sip.qt .qt-gate .fwrap,.sip.qt .qt-formsec .fwrap{max-width:640px;padding:0 10px}
+.sip.qt .qt-prog{padding:16px 10px 6px}
+.sip.qt .qt-prog>*{max-width:640px}
+.sip.qt .qt-logos{gap:6px;margin-bottom:12px}
+.sip.qt .qt-hero h1{font-size:clamp(19px,5.9vw,30px);line-height:1.2;color:#102B45;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.sip.qt .qt-hero h1 .qt-accent{color:#1f7a2c;box-shadow:inset 0 -.32em 0 rgba(224,138,0,.35)}
+.sip.qt .qt-hero .sub{color:#2c3e50;font-size:clamp(15px,4.2vw,18px)}
+.sip.qt .qt-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;height:auto;border:0;background:transparent;overflow:visible}
+.sip.qt .qt-bar::before{display:none}
+.sip.qt .qt-bar i{display:block;height:10px;border-radius:99px;background:#d8dccf}
+.sip.qt .qt-bar i.on{background:#2da13c}
+.sip.qt .qt-step{color:#102B45;font-weight:700;font-size:16px}
+.sip.qt .qt-card,.sip.qt .qt-formsec .sip-form{background:#fff;border:1px solid #e1e4da;border-top:5px solid #2da13c;border-radius:16px;box-shadow:0 6px 20px rgba(16,43,69,.08);padding:22px 16px}
+.sip.qt .qt-card{margin-top:12px}
+.sip.qt .qt-card h2{color:#102B45;font-weight:800}
+.sip.qt .qt-card p{color:#2c3e50}
+.sip.qt .qt-start,.sip.qt .sip-form .vmform-actions .vmform-button{background:#2da13c!important;border-radius:99px!important}
+.sip.qt .qt-start:hover,.sip.qt .sip-form .vmform-actions .vmform-button:hover{background:#1f7a2c!important}
+.sip.qt .qt-tap button{border-color:#102B45;color:#102B45;border-radius:99px}
+.sip.qt .qt-tap button.on{background:#102B45;color:#fff}
+/* the page builder wrapper adds a 20px margin each side; this page uses the full width */
+.sip.qt .fl-module-html{margin:0!important}
+.sip.qt{width:100%}
+
+/* v6: white page so the logos' white backgrounds blend in (owner, 2 Dec 2026) */
+.sip.qt,.sip.qt main,.sip.qt .qt-hero,.sip.qt .qt-prog,.sip.qt .qt-gate,.sip.qt .qt-formsec{background:#fff}
+.sip.qt .qt-card,.sip.qt .qt-formsec .sip-form{border-color:#d5dae0;border-top-color:#2da13c;box-shadow:0 4px 16px rgba(16,43,69,.12)}
+.sip.qt .qt-bar i{background:#dfe3e8}

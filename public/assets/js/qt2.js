@@ -13,7 +13,7 @@
 
   function setStep(n) {
     if (txt) txt.textContent = 'Step ' + n + ' of ' + TOTAL;
-    if (fill) { fill.setAttribute('aria-valuenow', String(n)); var pills = fill.children; for (var k = 0; k < pills.length; k++) pills[k].className = k < n ? 'on' : ''; }
+    if (fill) { fill.style.setProperty('--qt-pct', (n / TOTAL * 100) + '%'); fill.setAttribute('aria-valuenow', String(n)); var pills = fill.children; for (var k = 0; k < pills.length; k++) pills[k].className = k < n ? 'on' : ''; }
     for (var i = 1; i <= TOTAL; i++) root.classList.toggle('qt-s' + i, i === n);
   }
   function activeFormStep() {
