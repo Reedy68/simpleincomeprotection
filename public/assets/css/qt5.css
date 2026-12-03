@@ -119,3 +119,8 @@
 .sip.qt,.sip.qt main,.sip.qt .qt-hero,.sip.qt .qt-prog,.sip.qt .qt-gate,.sip.qt .qt-formsec{background:#fff}
 .sip.qt .qt-card,.sip.qt .qt-formsec .sip-form{border-color:#d5dae0;border-top-color:#2da13c;box-shadow:0 4px 16px rgba(16,43,69,.12)}
 .sip.qt .qt-bar i{background:#dfe3e8}
+
+/* Back: a plain text link with a small arrow, not a button */
+.sip.qt .sip-form .vmform-actions .vmform-button.vmform-button-back{background:transparent!important;border:0!important;box-shadow:none!important;color:#285073!important;min-height:44px!important;height:auto!important;width:auto!important;margin:8px auto 0!important;padding:6px 12px!important;font-size:17px!important;font-weight:600!important;border-radius:6px!important;display:flex;align-items:center;gap:6px;text-decoration:none}
+.sip.qt .sip-form .vmform-actions .vmform-button.vmform-button-back::before{content:"←";font-size:1.15em;line-height:1}
+.sip.qt .sip-form .vmform-actions .vmform-button.vmform-button-back:hover{text-decoration:underline;background:transparent!important}

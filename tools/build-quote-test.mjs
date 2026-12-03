@@ -116,7 +116,7 @@ page = page
   .replace(/<script>\(function\(\)\{var done=0[\s\S]*?<\/script>/, '')            // the GTM loader
   .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com[^>]*><\/iframe><\/noscript>/, '')
   .replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + CFG_NAME)
-  .replace('</head>', '<link rel="stylesheet" href="/assets/css/qt4.css"><script defer src="/assets/js/qt2.js"></script></head>');
+  .replace('</head>', '<link rel="stylesheet" href="/assets/css/qt5.css"><script defer src="/assets/js/qt2.js"></script></head>');
 if (/googletagmanager\.com\/gtm|GTM-P2MH4BCL/.test(page.replace(newForm, ''))) throw new Error('GTM still referenced');
 
 newForm = newForm.replace('vmform-apply-address-lookup vmform-apply-address-lookup-postcode', 'vmform-apply-address-lookup vmform-apply-address-lookup-postcode vmform-apply-address-lookup-allow-manually');
