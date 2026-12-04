@@ -1,0 +1,70 @@
+/* Test page A (/test-page-a/): colours, sizes and step order of the "plans" reference form, on our own form markup.
+   Reference values: main #0e496d, dark text #012950, tile fill #C1EAF5, button green #7FC453, selects/inputs 10px radius. */
+html body .sip.tpa{background:#fff;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#012950}
+html body .sip.tpa .top{border-bottom:1px solid #f1f1f1;box-shadow:2px 0 10px rgba(0,0,0,.2);background:#fff}
+html body .sip.tpa .se-wt{display:block!important}
+html body .sip.tpa .tp-wrap{max-width:750px;margin:0 auto;padding:0 16px}
+html body .sip.tpa .tp-hero{padding:20px 0 0;text-align:center}
+html body .sip.tpa .tp-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:12px;max-width:545px;margin:0 auto 20px}
+html body .sip.tpa .tp-logos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+html body .sip.tpa .tp-hero h1{font-size:32px;font-weight:700;color:#012950;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+html body .sip.tpa .tp-sub{font-size:18px;font-weight:400;color:#012950;margin:0 auto;max-width:640px;line-height:1.5}
+@media(max-width:600px){html body .sip.tpa .tp-hero h1{font-size:26px}}
+html body .sip.tpa .tp-main{padding:0 0 36px}
+html body .sip.tpa .fhead{display:none}
+
+/* card */
+html body .sip.tpa .sip-form{background:#fff;border:0;border-radius:20px;box-shadow:none;max-width:750px;margin:20px auto;padding:0 2rem}
+@media(max-width:520px){html body .sip.tpa .sip-form{padding:0 4px}}
+
+/* progress: bordered track, solid fill, "Step n of 6" */
+html body .sip.tpa .sip-form .vmform-progress-bar-container{display:none!important}
+html body .sip.tpa .tp-prog{max-width:410px;margin:0 auto 18px;text-align:center}
+html body .sip.tpa .tp-bar{border:2px solid #012950;border-radius:10px;height:18px;overflow:hidden;background:#fff}
+html body .sip.tpa .tp-fill{height:100%;background:#0e496d;border-radius:20px;transition:width 1s ease-in-out}
+html body .sip.tpa .tp-step{margin:6px 0 0;font-size:16px;font-weight:500;color:#012950}
+
+/* labels */
+html body .sip.tpa .sip-form .vmform-label-line{display:block;text-align:center}
+html body .sip.tpa .sip-form .vmform-label-text,html body .sip.tpa .tp-label{font-size:24px!important;font-weight:700!important;color:#012950!important;text-align:center;display:block;line-height:1.25;margin:0 0 12px}
+@media(max-width:600px){html body .sip.tpa .sip-form .vmform-label-text,html body .sip.tpa .tp-label{font-size:18px!important}}
+html body .sip.tpa .sip-form .vmform-asterisk{display:none}
+html body .sip.tpa .sip-form .vmform-sublabel-text,html body .sip.tpa .sip-form .vmform-sublabel-text span{font-size:14px!important;color:#012950!important;text-align:center}
+html body .sip.tpa .sip-form .vmform-field{margin:0 0 20px}
+html body .sip.tpa .sip-form .vmform-tooltip{display:none}
+
+/* selects and inputs */
+html body .sip.tpa .sip-form select,html body .sip.tpa .sip-form input[type=text],html body .sip.tpa .sip-form input[type=tel],html body .sip.tpa .sip-form input[type=email],html body .sip.tpa .tp-select{border:1px solid #0e496d!important;border-radius:10px!important;padding:1rem 10px!important;background-color:#fff!important;color:#012950!important;font-size:16px!important;width:100%!important;box-shadow:none!important;min-height:0!important;height:auto!important}
+html body .sip.tpa .tp-field{margin:0 0 20px}
+html body .sip.tpa .tp-selwrap{position:relative}
+html body .sip.tpa .tp-select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%230e496d' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:94% center;cursor:pointer}
+
+/* tiles (smoker) */
+html body .sip.tpa .sip-form .vmform-radio-group{display:flex!important;justify-content:center;gap:20px;flex-wrap:wrap}
+html body .sip.tpa .sip-form .vmform-radio-item{min-width:150px!important;height:150px!important;border:1px solid #0e496d!important;border-radius:30px!important;background:#fff!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;margin:0!important;box-shadow:none!important}
+html body .sip.tpa .sip-form .vmform-radio-item:hover,html body .sip.tpa .sip-form .vmform-radio-item.vmform-radio-item-checked,html body .sip.tpa .sip-form .vmform-radio-item:has(input:checked){background:#C1EAF5!important}
+html body .sip.tpa .sip-form .vmform-radio-item-label,html body .sip.tpa .sip-form .vmform-radio-item-label span{color:#012950!important;font-weight:700!important;font-size:18px!important}
+
+/* date of birth: three selects in a row */
+html body .sip.tpa .sip-form .vmform-date-inner{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+
+/* buttons */
+html body .sip.tpa .sip-form .vmform-actions{margin:0!important;text-align:center}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-next,html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit{display:block!important;width:100%!important;max-width:185px!important;margin:4rem auto 1rem!important;background:#0e496d!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-size:18px!important;font-weight:400!important;min-height:0!important;padding:14px 20px!important;transform:none!important}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit{max-width:100%!important;background:#7FC453!important;font-weight:700!important}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-next:hover{background:#012950!important}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit:hover{background:#0e496d!important}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-back{display:none!important}
+html body .sip.tpa .tp-back-row{text-align:center;margin:0 0 20px}
+html body .sip.tpa .tp-back{font-weight:700;color:#0e496d;font-size:16px;text-decoration:none}
+html body .sip.tpa .tp-back:hover{color:#012950;text-decoration:underline}
+html body .sip.tpa .tp-back[hidden]{display:none}
+html body .sip.tpa .sip-form .vmform-disclaimer{font-size:13px!important;color:#012950!important;text-align:center!important}
+html body .sip.tpa .sip-form .vmform-disclaimer a{color:#0e496d!important}
+html body .sip.tpa .vmform-footer{display:none!important}
+
+/* label line is a flex row in the form's own css */
+html body .sip.tpa .sip-form .vmform-label-line{display:flex!important;justify-content:center!important;text-align:center!important}
+html body .sip.tpa .sip-form .vmform-label{text-align:center!important}
+/* the form hides and shows its own buttons with an inline display:none; keep that working */
+html body .sip.tpa .sip-form .vmform-actions .vmform-button[style*="display: none"],html body .sip.tpa .sip-form .vmform-actions .vmform-button[style*="display:none"]{display:none!important}

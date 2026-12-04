@@ -24,3 +24,7 @@
   X-Robots-Tag: noindex
 /quote-test/*
   X-Robots-Tag: noindex, nofollow
+/test-page-a/*
+  X-Robots-Tag: noindex, nofollow
+/test-page-b/*
+  X-Robots-Tag: noindex, nofollow
