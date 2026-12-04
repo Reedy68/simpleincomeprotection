@@ -22,7 +22,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs
 
 const SRC_PAGE = P('income-protection', 'get-quote', 'index.html');
 const SRC_CFG = P('assets', 'js', 'vmcfg-d631f62568.js');
-const ASSET_V = '5';   // new file names whenever an asset changes (assets are cached for a day)
+const ASSET_V = '6';   // new file names whenever an asset changes (assets are cached for a day)
 
 // ---------- helpers ----------
 function endOfDiv(html, start) {
@@ -51,15 +51,21 @@ function replaceJson(text, label, fn) {
 // ---------- the two pages ----------
 const PAGES = [
   {
-    key: 'a', dir: 'test-page-a', event: 'tpa_form_submit_success', title: 'Test page A',
+    key: 'a', look: 'a', dir: 'test-page-a', event: 'tpa_form_submit_success', title: 'Test page A',
     // smoker stays in the first step as a hidden field (sent as the default, "No"), exactly as on the live form
     steps: [['amount_of_cover', 'cover_term'], ['smoker', 'employment_status'], ['dob', 'postcode', 'address_line_1'], ['first_name', 'last_name', 'full_name'], ['telephone_1', 'email']],
     total: 5,
   },
   {
-    key: 'b', dir: 'test-page-b', event: 'tpb_form_submit_success', title: 'Test page B',
+    key: 'b', look: 'b', dir: 'test-page-b', event: 'tpb_form_submit_success', title: 'Test page B',
     steps: [['smoker', 'employment_status'], ['amount_of_cover', 'cover_term'], ['first_name', 'last_name', 'full_name', 'dob'], ['telephone_1', 'email', 'postcode', 'address_line_1']],
     total: 4,
+  },
+  {
+    // the live /quote/ page: page A's form and look, but a real page (GTM, the live conversion event name, real leads)
+    key: 'q', look: 'a', dir: 'quote', event: 'form_submit_success', title: 'Get your income protection quote', live: true,
+    steps: [['amount_of_cover', 'cover_term'], ['smoker', 'employment_status'], ['dob', 'postcode', 'address_line_1'], ['first_name', 'last_name', 'full_name'], ['telephone_1', 'email']],
+    total: 5,
   },
 ];
 
@@ -124,17 +130,27 @@ function build(pg) {
   // head
   page = page
     .replace(/<title>[^<]*<\/title>/, `<title>${pg.title} | Simple Income Protection</title>`)
-    .replace(/<meta name="description"[^>]*>/, '')
-    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex,nofollow">')
-    .replace(/<link rel="canonical"[^>]*>/, '')
-    .replace(/<meta property="og:[^>]*>/g, '').replace(/<meta name="twitter:[^>]*>/g, '')
-    .replace(/<link rel="dns-prefetch" href="\/\/www\.googletagmanager\.com">/, '')
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
-    .replace(/<script>\(function\(\)\{var done=0[\s\S]*?<\/script>/, '')
-    .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com[^>]*><\/iframe><\/noscript>/, '')
     .replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + CFG_NAME)
-    .replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-${pg.key}-${ASSET_V}.css"><script defer src="/assets/js/tp-${ASSET_V}.js"></script></head>`);
-  if (/googletagmanager\.com\/gtm|GTM-P2MH4BCL/.test(page.replace(form, ''))) throw new Error('GTM still referenced');
+    .replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-${pg.look}-${ASSET_V}.css"><script defer src="/assets/js/tp-${ASSET_V}.js"></script></head>`);
+  if (pg.live) {
+    // a real page: keep GTM, but out of search until the owner finishes it (no sitemap entry either), canonical to itself
+    page = page
+      .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex,follow">')
+      .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="https://simpleincomeprotection.co.uk/${pg.dir}/">`)
+      .replace(/<meta property="og:url"[^>]*>/, '')
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  } else {
+    page = page
+      .replace(/<meta name="description"[^>]*>/, '')
+      .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex,nofollow">')
+      .replace(/<link rel="canonical"[^>]*>/, '')
+      .replace(/<meta property="og:[^>]*>/g, '').replace(/<meta name="twitter:[^>]*>/g, '')
+      .replace(/<link rel="dns-prefetch" href="\/\/www\.googletagmanager\.com">/, '')
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
+      .replace(/<script>\(function\(\)\{var done=0[\s\S]*?<\/script>/, '')
+      .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com[^>]*><\/iframe><\/noscript>/, '');
+    if (/googletagmanager\.com\/gtm|GTM-P2MH4BCL/.test(page.replace(form, ''))) throw new Error('GTM still referenced');
+  }
 
   // body: replace the dark hero + the form section with the reference layout
   const heroStart = page.indexOf('<div class="fhero">');
@@ -148,7 +164,7 @@ function build(pg) {
   const sipFormNew = sipFormOld.replace(form, newForm);
   if (sipFormNew === sipFormOld) throw new Error('form not swapped');
 
-  const progress = pg.key === 'a'
+  const progress = pg.look === 'a'
     ? `<div class="tp-prog"><div class="tp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${pg.total}" aria-valuenow="1" aria-labelledby="tp-step"><div class="tp-fill" id="tp-fill" style="width:${(100 / pg.total).toFixed(2)}%"></div></div><p class="tp-step" id="tp-step" aria-live="polite">Step 1 of ${pg.total}</p></div>`
     : `<div class="tp-prog"><div class="tp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${pg.total}" aria-valuenow="1" aria-label="Progress"><div class="tp-fill" id="tp-fill" style="width:${(100 / pg.total).toFixed(2)}%"></div></div><span class="tp-sr" id="tp-step" aria-live="polite">Step 1 of ${pg.total}</span></div>`;
   const ui = '';
@@ -157,12 +173,12 @@ function build(pg) {
 
   const logos = ['Liverpool-Victoria-300x176.jpg', 'legalgeneral.png', 'Zurich_Insurance-300x188.png', 'Aviva_Logo-300x216.png']
     .map(f => `<img src="/wp-content/uploads/2026/06/${f}" alt="" width="120" height="80" decoding="async">`).join('');
-  const body = pg.key === 'a'
+  const body = pg.look === 'a'
     ? `<div class="tp-hero"><div class="tp-wrap"><div class="tp-logos" aria-label="Insurers we compare">${logos}</div><h1>Compare Income Protection Quotes</h1><p class="tp-sub">Income Protection provides cover if you can&rsquo;t work due to accident or illness. It does not cover redundancy or unemployment.</p></div></div>
 <div class="tp-main"><div class="tp-wrap">${card}${fsecRest}</div></div>`
     : `<div class="tp-hero"><div class="tp-wrap tp-grid"><div class="tp-left"><h1>Protect your income with <span>Income Protection</span></h1><p class="tp-sub">Compare quotes in a few minutes. Free to use, with no obligation.</p><ul class="tp-ticks"><li>Free comparison service</li><li>Quick online form</li><li>No obligation to buy</li></ul></div><div class="tp-right"><h4>Compare Income Protection Quotes</h4>${card}${fsecRest}</div></div></div>`;
   page = page.slice(0, heroStart) + body + page.slice(fsecEnd);
-  page = page.replace('<div class="sip" id="top">', `<div class="sip tp tp${pg.key}" id="top">`);
+  page = page.replace('<div class="sip" id="top">', `<div class="sip tp tp${pg.look}" id="top">`);
   page = page.replace(/<a class="sp-cta"[^>]*>[^<]*<\/a>/, '');
   // logo: no "Income protection" line under the name; the name sits level with the middle of the badge; thin line under "Simple"
   page = page.split('<b>Simple <i>Income Protection</i></b><small>Income protection</small>').join('<b><span class="se-sw">Simple</span> <i>Income Protection</i></b>');
@@ -170,8 +186,8 @@ function build(pg) {
   page = page.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
   write(P(pg.dir, 'index.html'), page);
 
-  // thank-you pages
-  for (const dst of ['thank-you', 'thank-you-2']) {
+  // thank-you pages (the live /quote/ uses the site's own)
+  for (const dst of (pg.live ? [] : ['thank-you', 'thank-you-2'])) {
     let t = read(P(dst, 'index.html'));
     t = t
       .replace(/<title>[^<]*<\/title>/, `<title>Thank you (${pg.title.toLowerCase()}) | Simple Income Protection</title>`)
@@ -184,8 +200,42 @@ function build(pg) {
     if (/GTM-P2MH4BCL|googletagmanager\.com\/gtm/.test(t)) throw new Error('GTM still in ' + dst);
     write(P(pg.dir, dst, 'index.html'), t);
   }
-  return CFG_NAME;
+  return { CFG_NAME, newForm, progress, backRow };
 }
 
 // the stylesheet and script are written by hand (public/assets/css/tp-?-<ASSET_V>.css, public/assets/js/tp-<ASSET_V>.js); the build only names them
-for (const pg of PAGES) console.log('built public/' + pg.dir + '/ with public/assets/js/' + build(pg));
+const built = {};
+for (const pg of PAGES) { built[pg.key] = build(pg); console.log('built public/' + pg.dir + '/ with public/assets/js/' + built[pg.key].CFG_NAME); }
+
+// ---------- home page: swap the form in the hero card for page A's form, and send both quote buttons to /quote/ ----------
+// public/index.html is edited in place, so this step runs only once on a page that still has the old form (marker below).
+function buildHome() {
+  const f = P('index.html'); let h = read(f);
+  const q = built.q;
+  const homeCss = `/* GENERATED by tools/build-test-pages.mjs from tp-a-${ASSET_V}.css: the same form styling, scoped to the home page hero card */\n` +
+    read(P('assets', 'css', `tp-a-${ASSET_V}.css`)).split('\n')
+      .filter(l => !/\.sip\.tpa\{|\.top\{|\.se-wt|\.tp-wrap|\.tp-hero|\.tp-logos|\.tp-sub|\.tp-main|\.fhead|\.se-wm|\.se-sw|^\s*\}?$|^@media\(max-width:600px\)\{$/.test(l) || /vmform|tp-prog|tp-bar|tp-fill|tp-step|tp-back|tp-tile|tp-select|tp-field|tp-label/.test(l) && !/\.tp-hero|\.tp-logos|\.tp-sub|\.se-wt|\.se-sw|\.se-wm|\.top\{/.test(l))
+      .join('\n')
+      .split('html body .sip.tpa[data-tp-step').join('html body .sip .se-card[data-tp-step')
+      .split('html body .sip.tpa').join('html body .sip .se-card');
+  write(P('assets', 'css', `tp-h-${ASSET_V}.css`), homeCss + `\nhtml body .sip .se-card .sip-form{padding:0!important;margin:0 auto!important;max-width:none!important}\nhtml body .sip .se-card .sip-form .vmform-label-text,html body .sip .se-card .tp-label{font-size:20px!important}\n`);
+  const fStart = h.lastIndexOf('<div', h.indexOf('id="vmform-wrapper-275"'));
+  const oldForm = h.slice(fStart, endOfDiv(h, fStart));
+  if (!h.includes('vmform-field-key-smoker')) throw new Error('home page already converted?');
+  const sfStart = h.lastIndexOf('<div class="sip-form">', fStart);
+  const sipOld = h.slice(sfStart, endOfDiv(h, sfStart));
+  const sipNew = sipOld.replace(oldForm, q.newForm).replace('<div class="sip-form">', `<div class="sip-form">${q.progress}`).replace(/<\/div>$/, q.backRow + '</div>');
+  if (sipNew === sipOld) throw new Error('home form not swapped');
+  h = h.replace(sipOld, sipNew);
+  h = h.replace('<div class="se-card" id="se-form">', '<div class="se-card" id="se-form" data-tp-home="1">');
+  if (!h.includes('data-tp-home')) throw new Error('home card marker not set');
+  h = h.replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + q.CFG_NAME);
+  h = h.replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-h-${ASSET_V}.css"><script defer src="/assets/js/tp-${ASSET_V}.js"></script></head>`);
+  h = h.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
+  // both quote buttons go to /quote/
+  h = h.replace('<a href="#se-form">Get an employed quote &rarr;</a>', '<a href="/quote/">Get an employed quote &rarr;</a>').replace('<a href="/self-employed-quote/">Get a self&#8209;employed quote &rarr;</a>', '<a href="/quote/">Get a self&#8209;employed quote &rarr;</a>');
+  if (h.includes('Get an employed quote &rarr;</a>') && !h.includes('href="/quote/">Get an employed')) throw new Error('employed link not changed');
+  write(f, h);
+  console.log('home page form swapped; quote buttons -> /quote/');
+}
+buildHome();
