@@ -87,3 +87,11 @@ html body .sip.tpa .sip-form .vmform-actions .vmform-button[style*="display: non
 /* smoke icons (own artwork) sit above the label */
 html body .sip.tpa .sip-form .vmform-radio-item-image-box{height:56px;width:100%;margin:0 0 6px}
 html body .sip.tpa .sip-form .vmform-radio-item-image{height:56px!important;width:100%!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+
+/* logo: name only, level with the middle of the badge, thin tapering line under "Simple" (as on the Life site) */
+html body .sip.tpa .se-wm{align-items:center}
+html body .sip.tpa .se-wt{display:flex!important;align-items:center;line-height:1}
+html body .sip.tpa .se-wt b{display:block;line-height:1.1}
+html body .sip.tpa .se-sw{position:relative;display:inline-block}
+html body .sip.tpa .se-sw::after{content:"";position:absolute;left:0;right:-4px;bottom:-4px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,#239B35 0%,#239B35 55%,rgba(35,155,53,0) 100%)}
+html body .sip.tpa .se-wt .se-sw{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;color:inherit}

@@ -22,7 +22,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs
 
 const SRC_PAGE = P('income-protection', 'get-quote', 'index.html');
 const SRC_CFG = P('assets', 'js', 'vmcfg-d631f62568.js');
-const ASSET_V = '2';   // new file names whenever an asset changes (assets are cached for a day)
+const ASSET_V = '3';   // new file names whenever an asset changes (assets are cached for a day)
 
 // ---------- helpers ----------
 function endOfDiv(html, start) {
@@ -187,6 +187,9 @@ function build(pg) {
   page = page.slice(0, heroStart) + body + page.slice(fsecEnd);
   page = page.replace('<div class="sip" id="top">', `<div class="sip tp tp${pg.key}" id="top">`);
   page = page.replace(/<a class="sp-cta"[^>]*>[^<]*<\/a>/, '');
+  // logo: no "Income protection" line under the name; the name sits level with the middle of the badge; thin line under "Simple"
+  page = page.split('<b>Simple <i>Income Protection</i></b><small>Income protection</small>').join('<b><span class="se-sw">Simple</span> <i>Income Protection</i></b>');
+  if (page.includes('<small>Income protection</small>')) throw new Error('logo tagline still present');
   page = page.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
   write(P(pg.dir, 'index.html'), page);
 
