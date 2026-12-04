@@ -61,7 +61,10 @@ html body .sip.tpa .tp-back:hover{color:#012950;text-decoration:underline}
 html body .sip.tpa .tp-back[hidden]{display:none}
 html body .sip.tpa .sip-form .vmform-disclaimer{font-size:13px!important;color:#012950!important;text-align:center!important}
 html body .sip.tpa .sip-form .vmform-disclaimer a{color:#0e496d!important}
-html body .sip.tpa .vmform-footer{display:none!important}
+/* under the button (or the disclaimer on the last step): the Trustpilot rating only; no security line or ICO/privacy badges */
+html body .sip.tpa .vmform-footer{display:block!important;margin:0!important;padding:0!important;text-align:center}
+html body .sip.tpa .vmform-footer .sip-security,html body .sip.tpa .vmform-footer .sip-security-small,html body .sip.tpa .vmform-footer .sip-badges{display:none!important}
+html body .sip.tpa .vmform-footer .sip-tp{margin:6px 0 4px!important;font-size:16px;color:#012950}
 
 /* label line is a flex row in the form's own css */
 html body .sip.tpa .sip-form .vmform-label-line{display:flex!important;justify-content:center!important;text-align:center!important}

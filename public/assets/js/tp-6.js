@@ -3,9 +3,9 @@
    The page's steps are the form's steps (A: 5, B: 4). Employment is two tap buttons that move on by themselves. */
 (function () {
   'use strict';
-  var root = document.querySelector('.sip.tp');
+  var root = document.querySelector('.sip.tp') || document.querySelector('[data-tp-home]');
   if (!root) return;
-  var isB = root.classList.contains('tpb');
+  var isB = root.classList.contains('tpb');   // the home card ([data-tp-home]) and /quote/ use the 5-step order of page A
   var fill = document.getElementById('tp-fill');
   var txt = document.getElementById('tp-step');
   var backLink = document.getElementById('tp-back');
