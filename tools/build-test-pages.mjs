@@ -22,7 +22,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs
 
 const SRC_PAGE = P('income-protection', 'get-quote', 'index.html');
 const SRC_CFG = P('assets', 'js', 'vmcfg-d631f62568.js');
-const ASSET_V = '4';   // new file names whenever an asset changes (assets are cached for a day)
+const ASSET_V = '5';   // new file names whenever an asset changes (assets are cached for a day)
 
 // ---------- helpers ----------
 function endOfDiv(html, start) {
