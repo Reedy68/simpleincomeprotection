@@ -75,8 +75,8 @@ export function pieces(homeHtml) {
   const footer = (homeHtml.match(/<footer>[\s\S]*?<\/footer>/) || [])[0];
   if (!wm || !footer) throw new Error('could not find the wordmark or footer on the landing page');
   return {
-    header: `<div class="top se-top"><div class="wrap"><a class="se-wm" href="/" aria-label="Simple Income Protection home">${wm}<span class="se-wt"><b>Simple <i>Income Protection</i></b><small>Income protection</small></span></a><a class="sp-cta" href="/">Get a free quote</a></div></div>`,
-    footer: footer.replace(/<small>[^<]*<\/small>/, '<small>Income protection</small>').replace(/(<a class="se-wm se-wmf" href=")[^"]*"/, '$1/"'),
+    header: `<div class="top se-top"><div class="wrap"><a class="se-wm" href="/" aria-label="Simple Income Protection home">${wm}<span class="se-wt"><b><span class="se-sw">Simple</span> <i>Income Protection</i></b></span></a><a class="sp-cta" href="/">Get a free quote</a></div></div>`,
+    footer: footer.replace(/<b>Simple <i>Income Protection<\/i><\/b><small>[^<]*<\/small>/, '<b><span class="se-sw">Simple</span> <i>Income Protection</i></b>').replace(/(<a class="se-wm se-wmf" href=")[^"]*"/, '$1/"'),
   };
 }
 
