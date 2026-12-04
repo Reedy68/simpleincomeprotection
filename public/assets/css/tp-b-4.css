@@ -88,3 +88,6 @@ html body .sip.tpb .se-wt b{display:block;line-height:1.1}
 html body .sip.tpb .se-sw{position:relative;display:inline-block}
 html body .sip.tpb .se-sw::after{content:"";position:absolute;left:0;right:-4px;bottom:-4px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,#239B35 0%,#239B35 55%,rgba(35,155,53,0) 100%)}
 html body .sip.tpb .se-wt .se-sw{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;color:inherit}
+
+/* a tap on an employment button moves on, so Continue is not shown on that step */
+html body .sip.tpb[data-tp-step="1"] .sip-form .vmform-actions .vmform-button-next{display:none!important}
