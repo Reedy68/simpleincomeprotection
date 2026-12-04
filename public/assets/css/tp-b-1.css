@@ -1,0 +1,82 @@
+/* Test page B (/test-page-b/): colours, sizes and step order of the "experts" reference form, on our own form markup.
+   Reference values: font Poppins, main #004085, dark text #383D41, green #4AB563, hero gradient, progress #ededed / #2abee4. */
+html body .sip.tpb{background:#fff;font-family:"Poppins",system-ui,sans-serif;color:#383D41}
+html body .sip.tpb .top{background:#fff;border-bottom:1px solid #eee}
+html body .sip.tpb .se-wt{display:block!important}
+html body .sip.tpb .tp-wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+html body .sip.tpb .tp-hero{background:linear-gradient(101deg,#094B93 0%,rgba(25,101,182,.95) 70.37%,#2477CF 95.14%);padding:56px 0 64px}
+html body .sip.tpb .tp-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+@media(min-width:900px){html body .sip.tpb .tp-grid{grid-template-columns:1.2fr 1fr;gap:56px}}
+html body .sip.tpb .tp-left h1{color:#fff;font-size:59px;text-align:left;line-height:1.25;font-weight:600;letter-spacing:-2px;margin:0}
+html body .sip.tpb .tp-left h1 span{color:#4AB563}
+html body .sip.tpb .tp-sub{color:#fff;font-size:27px;margin:2rem 0 0;text-align:left;line-height:1.4}
+html body .sip.tpb .tp-ticks{list-style:none;margin:2rem 0 0;padding:0}
+html body .sip.tpb .tp-ticks li{color:#fff;font-size:20px;font-weight:500;padding-left:34px;margin:0 0 12px;position:relative;line-height:1.4}
+html body .sip.tpb .tp-ticks li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:#4AB563}
+html body .sip.tpb .tp-ticks li::after{content:"";position:absolute;left:8px;top:8px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body .sip.tpb .tp-right h4{color:#fff;text-align:center;font-weight:400;font-size:20px;margin:0 0 15px;line-height:1.2}
+@media(max-width:899px){
+  html body .sip.tpb .tp-hero{padding:28px 0 36px}
+  html body .sip.tpb .tp-left h1{font-size:28px;text-align:center;letter-spacing:0}
+  html body .sip.tpb .tp-sub,html body .sip.tpb .tp-ticks,html body .sip.tpb .tp-right h4{display:none}
+}
+html body .sip.tpb .fhead{display:none}
+
+/* card */
+html body .sip.tpb .sip-form{background:#fff;border:0;border-radius:5px;max-width:450px;margin:0 auto;padding:1.5rem;box-shadow:0 0 150px rgba(0,0,0,.1);width:100%}
+
+/* progress */
+html body .sip.tpb .sip-form .vmform-progress-bar-container{display:none!important}
+html body .sip.tpb .tp-prog{margin:0 0 1rem}
+html body .sip.tpb .tp-bar{background:#ededed;border-radius:60px;height:10px;overflow:hidden}
+html body .sip.tpb .tp-fill{height:100%;background:#2abee4;border-radius:60px;transition:width .5s linear}
+html body .sip.tpb .tp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* labels and questions */
+html body .sip.tpb .sip-form .vmform-label-line{display:block;text-align:left}
+html body .sip.tpb .sip-form .vmform-label-text,html body .sip.tpb .tp-q{font-size:25px!important;font-weight:600!important;color:#383D41!important;text-align:left;display:block;line-height:1.25;margin:0 0 1rem}
+@media(max-width:600px){html body .sip.tpb .sip-form .vmform-label-text,html body .sip.tpb .tp-q{font-size:20px!important}}
+html body .sip.tpb .sip-form .vmform-asterisk,html body .sip.tpb .sip-form .vmform-tooltip{display:none}
+html body .sip.tpb .sip-form .vmform-sublabel-text,html body .sip.tpb .sip-form .vmform-sublabel-text span{font-size:16px!important;color:#383D41!important;text-align:left}
+html body .sip.tpb .sip-form .vmform-field{margin:0 0 1rem}
+
+/* selects and inputs */
+html body .sip.tpb .sip-form select,html body .sip.tpb .sip-form input[type=text],html body .sip.tpb .sip-form input[type=tel],html body .sip.tpb .sip-form input[type=email]{border:1px solid #383D41!important;border-radius:5px!important;padding:1rem!important;background-color:#fff!important;color:#383D41!important;font-size:16px!important;width:100%!important;box-shadow:none!important;min-height:0!important;height:auto!important}
+html body .sip.tpb .sip-form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23383D41' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:94% center;background-size:14px;cursor:pointer}
+
+/* date of birth: three selects at 30% each */
+html body .sip.tpb .sip-form .vmform-date-inner{display:flex;gap:5%;justify-content:space-between}
+html body .sip.tpb .sip-form .vmform-date-inner>*{width:30%;flex:0 0 30%}
+
+/* tiles: gender, employment, director, smoker */
+html body .sip.tpb .tp-tiles,html body .sip.tpb .sip-form .vmform-radio-group{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:30px;justify-content:center;margin:0 auto}
+html body .sip.tpb .tp-tile,html body .sip.tpb .sip-form .vmform-radio-item{border:1px solid #383D41!important;color:#383D41;border-radius:5px!important;padding:1rem!important;background:#fff!important;cursor:pointer;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:400 16px/1.3 "Poppins",system-ui,sans-serif;margin:0!important;box-shadow:none!important;width:100%}
+html body .sip.tpb .tp-tile svg{width:64px;height:64px}
+html body .sip.tpb .tp-tile span{display:block;text-align:center;font-weight:400}
+html body .sip.tpb .tp-tile:hover,html body .sip.tpb .tp-tile.on,html body .sip.tpb .sip-form .vmform-radio-item:hover,html body .sip.tpb .sip-form .vmform-radio-item:has(input:checked){border-color:#004085!important;color:#004085;background:#fffbf7!important}
+html body .sip.tpb .sip-form .vmform-radio-item-label,html body .sip.tpb .sip-form .vmform-radio-item-label span{color:inherit!important;font-weight:400!important;font-size:16px!important}
+html body .sip.tpb .tp-hideform .vmform-wrapper,html body .sip.tpb.tp-hideform .vmform-wrapper{display:none!important}
+html body .sip.tpb .tp-ui[hidden]{display:none}
+html body .sip.tpb .tp-emp{margin:0 0 1rem}
+html body .sip.tpb .sip-form .vmform-field-key-employment_status .vmform-control{display:none!important}
+html body .sip.tpb .sip-form .vmform-field-key-employment_status .tp-emp{display:grid!important}
+
+/* buttons */
+html body .sip.tpb .sip-form .vmform-actions{margin:0!important;text-align:center}
+html body .sip.tpb .sip-form .vmform-actions .vmform-button-next,html body .sip.tpb .sip-form .vmform-actions .vmform-button-submit{display:block!important;width:100%!important;max-width:368px!important;margin:2rem auto 0!important;background:#4AB563!important;color:#fff!important;border:0!important;border-radius:5px!important;box-shadow:none!important;font-size:1.5rem!important;font-weight:600!important;text-transform:uppercase;min-height:0!important;padding:1.5rem 1rem!important;transform:none!important;transition:background .25s linear}
+html body .sip.tpb .sip-form .vmform-actions .vmform-button-submit{max-width:100%!important;font-size:1.75rem!important;text-transform:none;padding:1rem!important}
+html body .sip.tpb .sip-form .vmform-actions .vmform-button-next:hover,html body .sip.tpb .sip-form .vmform-actions .vmform-button-submit:hover{background:#383D41!important}
+html body .sip.tpb .sip-form .vmform-actions .vmform-button-back{display:none!important}
+html body .sip.tpb .tp-back-row{text-align:center;margin:1.2rem 0 0}
+html body .sip.tpb .tp-back{font-weight:600;color:#004085;font-size:16px;text-decoration:none}
+html body .sip.tpb .tp-back:hover{color:#383D41;text-decoration:underline}
+html body .sip.tpb .tp-back[hidden]{display:none}
+html body .sip.tpb .sip-form .vmform-disclaimer{font-size:13px!important;color:#383D41!important;text-align:left!important}
+html body .sip.tpb .sip-form .vmform-disclaimer a{color:#004085!important}
+html body .sip.tpb .vmform-footer{display:none!important}
+
+/* label line is a flex row in the form's own css */
+html body .sip.tpb .sip-form .vmform-label-line{display:flex!important;justify-content:flex-start!important;text-align:left!important}
+html body .sip.tpb .sip-form .vmform-label{text-align:left!important}
+/* the form hides and shows its own buttons with an inline display:none; keep that working */
+html body .sip.tpb .sip-form .vmform-actions .vmform-button[style*="display: none"],html body .sip.tpb .sip-form .vmform-actions .vmform-button[style*="display:none"]{display:none!important}
