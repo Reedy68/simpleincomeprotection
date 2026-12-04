@@ -106,3 +106,17 @@ html body .sip.tpa .tp-tile{flex:1 1 0;max-width:200px;min-width:0;height:110px;
 html body .sip.tpa .tp-tile:hover,html body .sip.tpa .tp-tile.on{background:#C1EAF5}
 html body .sip.tpa[data-tp-step="2"] .sip-form .vmform-actions .vmform-button-next{display:none!important}
 html body .sip.tpa .tp-tile{white-space:nowrap;font-size:17px}
+
+/* FAQ list (/quote/): the home page questions in this form's colours; each answer ends with a button back to the form */
+html body .sip.tpa .tp-faq{background:#f3f9fc;padding:36px 0 44px;margin-top:8px}
+html body .sip.tpa .tp-faqw{max-width:750px;margin:0 auto;padding:0 16px}
+html body .sip.tpa .tp-faqw h2{font-size:26px;font-weight:700;color:#012950;text-align:center;margin:0 0 14px}
+html body .sip.tpa .tp-faq details{border-bottom:1px solid #c1eaf5}
+html body .sip.tpa .tp-faq summary{cursor:pointer;font-weight:700;font-size:18px;color:#012950;padding:16px 40px 16px 0;list-style:none;position:relative}
+html body .sip.tpa .tp-faq summary::-webkit-details-marker{display:none}
+html body .sip.tpa .tp-faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:#0e496d}
+html body .sip.tpa .tp-faq details[open] summary::after{content:"−"}
+html body .sip.tpa .tp-faq details p{margin:0 0 14px;padding:0;color:#012950;font-size:16px;line-height:1.55;max-width:none}
+html body .sip.tpa .tp-faq .tp-faq-cta{display:inline-block;background:#0e496d;color:#fff!important;font-size:16px;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 22px;margin:0 0 18px}
+html body .sip.tpa .tp-faq .tp-faq-cta:hover{background:#012950}
+@media(max-width:600px){html body .sip.tpa .tp-faqw h2{font-size:22px}html body .sip.tpa .tp-faq summary{font-size:16px}html body .sip.tpa .tp-faq .tp-faq-cta{display:block;text-align:center}}
