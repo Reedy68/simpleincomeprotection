@@ -53,7 +53,25 @@
     if (backLink) backLink.hidden = n === 1;
     root.setAttribute('data-tp-step', String(n));
   }
+  // The form focuses the first field of each new step, which opens the phone keyboard by itself. Take focus off unless the
+  // person tapped that field, and bring the progress bar and question into view (the form's own scroll can overshoot).
+  var lastTap = null;
+  ['pointerdown', 'touchstart', 'mousedown'].forEach(function (t) { document.addEventListener(t, function (e) { lastTap = e.target; }, true); });
+  var lastIdx = null;
+  function onStepChange() {
+    var prog = document.querySelector('.tp-prog');
+    [60, 250, 600, 1000, 1500].forEach(function (ms) {
+      setTimeout(function () {
+        var a = document.activeElement;
+        if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a !== lastTap && !(lastTap && a.contains && a.contains(lastTap))) a.blur();
+        if (ms >= 250 && prog) { var top = prog.getBoundingClientRect().top; if (top < 0 || top > window.innerHeight * 0.4) window.scrollTo(0, Math.max(0, top + window.pageYOffset - 12)); }
+      }, ms);
+    });
+  }
   function sync() {
+    var i = vmIndex();
+    if (lastIdx !== null && i !== lastIdx) onStepChange();
+    lastIdx = i;
     if (isB && mode === 'vm' && vmIndex() === 1 && !directorDone) mode = 'director';
     render();
   }
