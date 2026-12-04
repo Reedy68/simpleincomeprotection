@@ -143,12 +143,13 @@ function build(pg) {
     .replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + CFG_NAME)
     .replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-${pg.look}-${ASSET_V}.css"><script defer src="/assets/js/tp-${ASSET_V}.js"></script></head>`);
   if (pg.live) {
-    // a real page: keep GTM, but out of search until the owner finishes it (no sitemap entry either), canonical to itself
+    // a real, indexable page: keep GTM, the structured data (pointed at this address) and the social tags
+    const url = `https://simpleincomeprotection.co.uk/${pg.dir}/`;
     page = page
-      .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex,follow">')
-      .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="https://simpleincomeprotection.co.uk/${pg.dir}/">`)
-      .replace(/<meta property="og:url"[^>]*>/, '')
-      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+      .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="index,follow,max-image-preview:large">')
+      .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}">`)
+      .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">`)
+      .split('https://simpleincomeprotection.co.uk/income-protection/get-quote/').join(url);
   } else {
     page = page
       .replace(/<meta name="description"[^>]*>/, '')
