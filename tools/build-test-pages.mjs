@@ -22,7 +22,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs
 
 const SRC_PAGE = P('income-protection', 'get-quote', 'index.html');
 const SRC_CFG = P('assets', 'js', 'vmcfg-d631f62568.js');
-const ASSET_V = 'tp1';   // new file names whenever an asset changes (assets are cached for a day)
+const ASSET_V = '2';   // new file names whenever an asset changes (assets are cached for a day)
 
 // ---------- helpers ----------
 function endOfDiv(html, start) {
@@ -152,7 +152,7 @@ function build(pg) {
     .replace(/<script>\(function\(\)\{var done=0[\s\S]*?<\/script>/, '')
     .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com[^>]*><\/iframe><\/noscript>/, '')
     .replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + CFG_NAME)
-    .replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-${pg.key}-1.css"><script defer src="/assets/js/tp-1.js"></script></head>`);
+    .replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-${pg.key}-${ASSET_V}.css"><script defer src="/assets/js/tp-${ASSET_V}.js"></script></head>`);
   if (/googletagmanager\.com\/gtm|GTM-P2MH4BCL/.test(page.replace(form, ''))) throw new Error('GTM still referenced');
 
   // body: replace the dark hero + the form section with the reference layout
@@ -187,8 +187,6 @@ function build(pg) {
   page = page.replace('<div class="sip" id="top">', `<div class="sip tp tp${pg.key}" id="top">`);
   page = page.replace(/<a class="sp-cta"[^>]*>[^<]*<\/a>/, '');
   page = page.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
-  // asset names carry the version
-  page = page.replace(`tp-${pg.key}-1.css`, `tp-${pg.key}-${ASSET_V.slice(2)}.css`).replace('tp-1.js', `tp-${ASSET_V.slice(2)}.js`);
   write(P(pg.dir, 'index.html'), page);
 
   // thank-you pages
@@ -208,5 +206,5 @@ function build(pg) {
   return CFG_NAME;
 }
 
-// the stylesheet and script are written by hand (public/assets/css/tp-?-1.css, public/assets/js/tp-1.js); the build only names them
+// the stylesheet and script are written by hand (public/assets/css/tp-?-<ASSET_V>.css, public/assets/js/tp-<ASSET_V>.js); the build only names them
 for (const pg of PAGES) console.log('built public/' + pg.dir + '/ with public/assets/js/' + build(pg));
