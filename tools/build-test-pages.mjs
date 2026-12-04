@@ -8,8 +8,8 @@
 // (sip-form-help-v1.js) are loaded on both pages. Each page gets its own copy of the form config with the regrouped
 // steps and its own Google event name; no GTM is loaded, so no Google Ads tag can fire from these pages.
 //
-// Questions our form does not have (gender, company director, title) are shown as page-only questions. They have no
-// field name, so nothing for them is sent to the buyer. Nothing here is linked, in the sitemap, or indexed
+// Employment is two tap buttons. Gender, company director, title and smoker are not asked; smoker stays hidden and is sent as "No".
+// Nothing here is linked, in the sitemap, or indexed
 // (robots meta + X-Robots-Tag in _headers). The worker sends only TEST leads from these paths (see src/worker.js).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs
 
 const SRC_PAGE = P('income-protection', 'get-quote', 'index.html');
 const SRC_CFG = P('assets', 'js', 'vmcfg-d631f62568.js');
-const ASSET_V = '3';   // new file names whenever an asset changes (assets are cached for a day)
+const ASSET_V = '4';   // new file names whenever an asset changes (assets are cached for a day)
 
 // ---------- helpers ----------
 function endOfDiv(html, start) {
@@ -52,14 +52,14 @@ function replaceJson(text, label, fn) {
 const PAGES = [
   {
     key: 'a', dir: 'test-page-a', event: 'tpa_form_submit_success', title: 'Test page A',
-    // our form's steps in the order the reference asks them (page-only questions are added in the markup)
-    steps: [['amount_of_cover', 'cover_term'], ['employment_status'], ['smoker'], ['dob', 'postcode', 'address_line_1'], ['first_name', 'last_name', 'full_name'], ['telephone_1', 'email']],
-    total: 6, pageStepOf: [1, 2, 3, 4, 5, 6],
+    // smoker stays in the first step as a hidden field (sent as the default, "No"), exactly as on the live form
+    steps: [['amount_of_cover', 'cover_term'], ['smoker', 'employment_status'], ['dob', 'postcode', 'address_line_1'], ['first_name', 'last_name', 'full_name'], ['telephone_1', 'email']],
+    total: 5,
   },
   {
     key: 'b', dir: 'test-page-b', event: 'tpb_form_submit_success', title: 'Test page B',
-    steps: [['employment_status'], ['smoker'], ['amount_of_cover', 'cover_term'], ['first_name', 'last_name', 'full_name', 'dob'], ['telephone_1', 'email', 'postcode', 'address_line_1']],
-    total: 7, pageStepOf: [2, 4, 5, 6, 7],
+    steps: [['smoker', 'employment_status'], ['amount_of_cover', 'cover_term'], ['first_name', 'last_name', 'full_name', 'dob'], ['telephone_1', 'email', 'postcode', 'address_line_1']],
+    total: 4,
   },
 ];
 
@@ -70,16 +70,7 @@ for (const st of Object.values(oldLayout)) for (const row of st.content) { rowCu
 
 const srcPage = read(SRC_PAGE);
 
-// small own artwork for the page-only gender question
-const ICON_M = '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="20" r="11" fill="currentColor"/><path d="M10 58c0-13 9-22 22-22s22 9 22 22z" fill="currentColor"/></svg>';
-const ICON_F = '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="19" r="11" fill="currentColor"/><path d="M32 33c-8 0-14 4-16 12l-5 13h42l-5-13c-2-8-8-12-16-12z" fill="currentColor"/></svg>';
 
-const uiSelect = (id, label, opts, sel) =>
-  `<div class="tp-field" data-ui-only="${id}"><label class="tp-label" for="tp-${id}">${label}</label><div class="tp-selwrap"><select id="tp-${id}" class="tp-select">${opts.map(o => `<option value="${o}"${o === sel ? ' selected' : ''}>${o}</option>`).join('')}</select></div></div>`;
-
-// The live form keeps the smoker question hidden and optional (it always sends the default, "No"). Both reference forms ask it, so on
-// these test pages it is shown and the visitor's own answer is sent. Nothing else in a field's definition changes.
-const shown = f => f.name === 'smoker' ? { ...f, content: { ...f.content, hidden: 0, required: 1 }, custom: { ...f.custom, hide_optional: 0 } } : f;
 
 function build(pg) {
   const CFG_NAME = `vmcfg-t${pg.key}${ASSET_V}.js`;
@@ -87,16 +78,9 @@ function build(pg) {
   let cfg = srcCfg;
   const layout = pg.steps.map((rows, i) => ({
     type: 'step', custom: { ...stepCustom, step_back_text: i > 0 ? 'Back' : '' },
-    content: rows.map(n => { if (!fieldObjs[n]) throw new Error('no field ' + n); return { type: 'row', content: [shown(fieldObjs[n])], custom: rowCustom }; }),
+    content: rows.map(n => { if (!fieldObjs[n]) throw new Error('no field ' + n); return { type: 'row', content: [fieldObjs[n]], custom: rowCustom }; }),
   }));
   cfg = replaceJson(cfg, 'all_campaign_layout[275] =', () => layout);
-  // the form also keeps a field table in all_campaign_data (a JS literal, not strict JSON); its smoker entry carries the same hidden flag
-  { const k = cfg.indexOf('"smoker":{"id":183,"key":"smoker","type":"radio","label":"Do you smoke"'); if (k < 0) throw new Error('smoker field table not found');
-    const flags = '"required":0,"hidden":1', h = cfg.indexOf(flags, k); if (h < 0 || h - k > 2500) throw new Error('smoker hidden flag not found');
-    cfg = cfg.slice(0, h) + '"required":1,"hidden":0' + cfg.slice(h + flags.length);
-    // a step whose fields are all optional is skipped by the form, so the (preselected) smoker answer is marked required, as in its validation table
-    const vr = '"smoker":{"id":183,"key":"smoker","type":"radio","text_format":"","required":0', v = cfg.indexOf(vr); if (v < 0) throw new Error('smoker validation entry not found');
-    cfg = cfg.slice(0, v) + vr.replace('"required":0', '"required":1') + cfg.slice(v + vr.length); }
   cfg = replaceJson(cfg, 'all_campaign_settings[275] =', s => { s.gtag_events = [pg.event]; s.show_back_button = 1; return s; });
   cfg = cfg.split('icon-no-smoking.svg').join('icon-no-smoking-2.svg');   // renamed file (icons are cached for a month)
   write(P('assets', 'js', CFG_NAME), `/* GENERATED by tools/build-test-pages.mjs from vmcfg-d631f62568.js: same form 275, regrouped steps for ${pg.title}, own event name. */\n` + cfg);
@@ -119,12 +103,8 @@ function build(pg) {
     if (!hit) { if (n === 'full_name') continue; throw new Error('no html for ' + n); }
     const s = form.lastIndexOf('<div', hit.index);
     fieldHtml[n] = form.slice(s, endOfDiv(form, s));
-    if (n === 'smoker') fieldHtml[n] = fieldHtml[n].replace(/(<div class="vmform-field [^"]*?) vmform-hidden(")/, '$1$2').replace(' vmform-field-hide-optional', '');   // shown on these pages (see shown())
   }
-  // page-only questions, placed beside the real fields of the step they belong to
-  const extra = pg.key === 'a'
-    ? { 1: [uiSelect('director', 'Are you a Company Director?', ['No', 'Yes'], 'No')], 4: [uiSelect('title', 'Title', ['Mr', 'Mrs', 'Miss', 'Ms'], 'Mr')] }
-    : {};
+  const extra = {};
   const newSteps = pg.steps.map((rows, i) =>
     `<div class="vmform-step vmform-step-${i}${i === 0 ? ' vmform-step-active' : ''} " data-step-change-action="click" data-vmform-hide-next-button="" data-vmform-step="${i}" data-vmform-step-ajax-action="" data-vmform-step-ajax-action-sending-text="" ><div class="vmform-step-content">` +
     rows.filter(n => fieldHtml[n]).map(n => `<div class="vmform-row vmform-cf "><div class="vmform-row-content">${fieldHtml[n]}</div></div>`).join('') +
@@ -171,10 +151,7 @@ function build(pg) {
   const progress = pg.key === 'a'
     ? `<div class="tp-prog"><div class="tp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${pg.total}" aria-valuenow="1" aria-labelledby="tp-step"><div class="tp-fill" id="tp-fill" style="width:${(100 / pg.total).toFixed(2)}%"></div></div><p class="tp-step" id="tp-step" aria-live="polite">Step 1 of ${pg.total}</p></div>`
     : `<div class="tp-prog"><div class="tp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${pg.total}" aria-valuenow="1" aria-label="Progress"><div class="tp-fill" id="tp-fill" style="width:${(100 / pg.total).toFixed(2)}%"></div></div><span class="tp-sr" id="tp-step" aria-live="polite">Step 1 of ${pg.total}</span></div>`;
-  const ui = pg.key === 'b'
-    ? `<div class="tp-ui" id="tp-ui-gender"><p class="tp-q">Male or Female</p><div class="tp-tiles"><button type="button" class="tp-tile" data-v="Male">${ICON_M}<span>Male</span></button><button type="button" class="tp-tile" data-v="Female">${ICON_F}<span>Female</span></button></div></div>` +
-      `<div class="tp-ui" id="tp-ui-director" hidden><p class="tp-q">Are you a Company Director</p><div class="tp-tiles"><button type="button" class="tp-tile" data-v="No"><span>No</span></button><button type="button" class="tp-tile" data-v="Yes"><span>Yes</span></button></div></div>`
-    : '';
+  const ui = '';
   const backRow = '<div class="tp-back-row"><a href="#" class="tp-back" id="tp-back" hidden>&lt; Back</a></div>';
   const card = sipFormNew.replace('<div class="sip-form">', `<div class="sip-form">${progress}${ui}`).replace(/<\/div>$/, backRow + '</div>');
 

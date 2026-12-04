@@ -95,3 +95,11 @@ html body .sip.tpa .se-wt b{display:block;line-height:1.1}
 html body .sip.tpa .se-sw{position:relative;display:inline-block}
 html body .sip.tpa .se-sw::after{content:"";position:absolute;left:0;right:-4px;bottom:-4px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,#239B35 0%,#239B35 55%,rgba(35,155,53,0) 100%)}
 html body .sip.tpa .se-wt .se-sw{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;color:inherit}
+
+/* employment: two tap buttons in place of the drop-down; a tap moves on, so Continue is not shown on that step */
+html body .sip.tpa .sip-form .vmform-field-key-employment_status .vmform-control{display:none!important}
+html body .sip.tpa .tp-tiles{display:flex;gap:20px;justify-content:center;margin:0 0 8px}
+html body .sip.tpa .tp-tile{flex:1 1 0;max-width:200px;min-width:0;height:110px;border:1px solid #0e496d;border-radius:30px;background:#fff;color:#012950;font:700 18px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;padding:0 10px}
+html body .sip.tpa .tp-tile:hover,html body .sip.tpa .tp-tile.on{background:#C1EAF5}
+html body .sip.tpa[data-tp-step="2"] .sip-form .vmform-actions .vmform-button-next{display:none!important}
+html body .sip.tpa .tp-tile{white-space:nowrap;font-size:17px}
