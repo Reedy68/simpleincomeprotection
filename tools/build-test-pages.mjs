@@ -194,7 +194,7 @@ function build(pg) {
   // logo: no "Income protection" line under the name; the name sits level with the middle of the badge; thin line under "Simple"
   page = page.split('<b>Simple <i>Income Protection</i></b><small>Income protection</small>').join('<b><span class="se-sw">Simple</span> <i>Income Protection</i></b>');
   if (page.includes('<small>Income protection</small>')) throw new Error('logo tagline still present');
-  page = page.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
+  page = page.replace('</body>', (page.includes('sip-wait-v2') ? '' : '<script defer src="/assets/js/sip-wait-v2.js"></script>') + '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
   write(P(pg.dir, 'index.html'), page);
 
   // thank-you pages (the live /quote/ uses the site's own)
@@ -257,7 +257,7 @@ function buildHome() {
   if (!h.includes('data-tp-home')) throw new Error('home card marker not set');
   h = h.replace('/assets/js/vmcfg-d631f62568.js', '/assets/js/' + q.CFG_NAME);
   h = h.replace('</head>', `<link rel="stylesheet" href="/assets/css/tp-h-${ASSET_V}.css"><script defer src="/assets/js/tp-${ASSET_V}.js"></script></head>`);
-  h = h.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
+  h = h.replace('</body>', (h.includes('sip-wait-v2') ? '' : '<script defer src="/assets/js/sip-wait-v2.js"></script>') + '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
   // both quote buttons go to /quote/
   h = h.replace('<a href="#se-form">Get an employed quote &rarr;</a>', '<a href="/quote/">Get an employed quote &rarr;</a>').replace('<a href="/self-employed-quote/">Get a self&#8209;employed quote &rarr;</a>', '<a href="/quote/">Get a self&#8209;employed quote &rarr;</a>');
   if (h.includes('Get an employed quote &rarr;</a>') && !h.includes('href="/quote/">Get an employed')) throw new Error('employed link not changed');

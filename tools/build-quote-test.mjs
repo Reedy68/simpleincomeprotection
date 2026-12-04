@@ -127,7 +127,7 @@ newForm = newForm.replace(/(<button id="vmform_submit_btn"[\s\S]*?<\/button>)/, 
 if (!newForm.includes('vmform-button-back')) throw new Error('back button not added');
 // swap the form
 page = page.replace(form, newForm);
-page = page.replace('</body>', '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
+page = page.replace('</body>', (page.includes('sip-wait-v2') ? '' : '<script defer src="/assets/js/sip-wait-v2.js"></script>') + '<script defer src="/assets/js/sip-address-auto-v1.js"></script><script defer src="/assets/js/sip-form-help-v1.js"></script></body>');
 
 // hero + progress + gate (replaces the dark hero band)
 const heroStart = page.indexOf('<div class="fhero">');
