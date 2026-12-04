@@ -172,6 +172,7 @@ const formJsBuf = fs.readFileSync(path.join(HERE, 'assets-src/vmforms-public.js'
 const formJsName = `wp-content/plugins/vmforms/public/js/public-${hash(formJsBuf.toString())}-t20.js`;
 wr(formJsName, formJsBuf);
 fs.copyFileSync(path.join(HERE, 'assets-src/vv-tracking.js'), path.join(OUT, 'assets/js/vv-tracking.js'));
+fs.copyFileSync(path.join(HERE, 'assets-src/sip-wait-v2.js'), path.join(OUT, 'assets/js/sip-wait-v2.js'));
 fs.mkdirSync(path.join(OUT, 'assets/img/badges'), { recursive: true });
 for (const f of fs.readdirSync(path.join(HERE, 'assets-src/badges'))) fs.copyFileSync(path.join(HERE, 'assets-src/badges', f), path.join(OUT, 'assets/img/badges', f));
 
@@ -243,6 +244,7 @@ const FORM_SCRIPTS = [
   '/wp-content/plugins/vmforms/public/static/modaal/js/modaal.js',
   '/' + formJsName,
   '/assets/js/vv-tracking.js',
+  '/assets/js/sip-wait-v2.js',   // please-wait box from the final button press (4 Dec 2026)
 ];
 const CONSENT_DEFAULT = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});";
 const GTM_LOAD = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');`;
