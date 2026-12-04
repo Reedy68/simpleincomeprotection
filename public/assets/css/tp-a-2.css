@@ -68,3 +68,22 @@ html body .sip.tpa .sip-form .vmform-label-line{display:flex!important;justify-c
 html body .sip.tpa .sip-form .vmform-label{text-align:center!important}
 /* the form hides and shows its own buttons with an inline display:none; keep that working */
 html body .sip.tpa .sip-form .vmform-actions .vmform-button[style*="display: none"],html body .sip.tpa .sip-form .vmform-actions .vmform-button[style*="display:none"]{display:none!important}
+
+/* phone: tighter top so the Continue button is on screen without scrolling (owner, 4 Dec 2026) */
+@media(max-width:600px){
+  html body .sip.tpa .tp-hero{padding:10px 0 0}
+  html body .sip.tpa .tp-logos{gap:8px;margin:0 auto 8px}
+  html body .sip.tpa .tp-logos img{aspect-ratio:2/1}
+  html body .sip.tpa .tp-hero h1{font-size:22px;margin:0 0 6px}
+  html body .sip.tpa .tp-sub{font-size:14px;line-height:1.35}
+  html body .sip.tpa .sip-form{margin:10px auto}
+  html body .sip.tpa .tp-prog{margin:0 auto 10px}
+  html body .sip.tpa .sip-form .vmform-field{margin:0 0 12px}
+  html body .sip.tpa .sip-form .vmform-label-text,html body .sip.tpa .tp-label{margin:0 0 8px}
+  html body .sip.tpa .sip-form .vmform-actions .vmform-button-next,html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit{margin:1.25rem auto .75rem!important}
+  html body .sip.tpa .sip-form .vmform-radio-group{gap:12px}
+  html body .sip.tpa .sip-form .vmform-radio-item{min-width:0!important;flex:1 1 0;height:130px!important}
+}
+/* smoke icons (own artwork) sit above the label */
+html body .sip.tpa .sip-form .vmform-radio-item-image-box{height:56px;width:100%;margin:0 0 6px}
+html body .sip.tpa .sip-form .vmform-radio-item-image{height:56px!important;width:100%!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
