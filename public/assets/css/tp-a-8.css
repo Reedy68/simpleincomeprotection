@@ -51,9 +51,10 @@ html body .sip.tpa .sip-form .vmform-date-inner{display:grid;grid-template-colum
 /* buttons */
 html body .sip.tpa .sip-form .vmform-actions{margin:0!important;text-align:center}
 html body .sip.tpa .sip-form .vmform-actions .vmform-button-next,html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit{display:block!important;width:100%!important;max-width:185px!important;margin:4rem auto 1rem!important;background:#0e496d!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-size:18px!important;font-weight:400!important;min-height:0!important;padding:14px 20px!important;transform:none!important}
-html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit{max-width:100%!important;background:#7FC453!important;font-weight:700!important}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit{max-width:100%!important;background:#E6640F!important;font-weight:700!important}
 html body .sip.tpa .sip-form .vmform-actions .vmform-button-next:hover{background:#012950!important}
-html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit:hover{background:#0e496d!important}
+html body .sip.tpa .sip-form .vmform-actions .vmform-button-submit:hover{background:#C9550A!important}
+html body .sip.tpa[data-tp-step="5"] .sip-form .vmform-actions .vmform-button-next{display:none!important}
 html body .sip.tpa .sip-form .vmform-actions .vmform-button-back{display:none!important}
 html body .sip.tpa .tp-back-row{text-align:center;margin:0 0 20px}
 html body .sip.tpa .tp-back{font-weight:700;color:#0e496d;font-size:16px;text-decoration:none}
