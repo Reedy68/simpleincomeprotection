@@ -28,3 +28,5 @@
   X-Robots-Tag: noindex, nofollow
 /test-page-b/*
   X-Robots-Tag: noindex, nofollow
+/contactstate-test/*
+  X-Robots-Tag: noindex, nofollow
