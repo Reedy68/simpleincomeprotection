@@ -1,0 +1,44 @@
+/* Guides library only. Scoped to .guide so no other page is affected. */
+.sip .guide .updated{font-size:14px;color:#6a7d92;margin:0 0 18px}
+.sip .guide .answer{font-size:19px;line-height:1.65;color:#102B45;background:#eef8f0;border-left:5px solid #239B35;border-radius:8px;padding:16px 20px;margin:0 0 26px}
+.sip .guide .fig{margin:26px 0;padding:0}
+.sip .guide figcaption{font-size:13px;color:#6a7d92;margin-top:9px}
+.sip .guide .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sip .guide .stats div{background:#102B45;color:#fff;border-radius:12px;padding:18px 16px;font-size:15px;line-height:1.45}
+.sip .guide .stats b{display:block;color:#7fdc8e;font-size:28px;line-height:1.15;margin-bottom:6px}
+.sip .guide .panel{background:#f4f7fa;border:1px solid #e1e8ef;border-radius:12px;padding:20px 22px}
+.sip .guide .fig-title{display:block;font-weight:700;color:#102B45;margin:0 0 12px}
+.sip .guide .bars{list-style:none;margin:0;padding:0}
+.sip .guide .bars li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 11px;font-size:15px}
+.sip .guide .bars .track{display:block;height:18px;background:#dfe7ef;border-radius:9px;overflow:hidden}
+.sip .guide .bars .track i{display:block;height:100%;background:#239B35;border-radius:9px}
+.sip .guide .bars li.alt .track i{background:#17407a}
+.sip .guide .flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.sip .guide .flow li{counter-increment:f;position:relative;background:#eef8f0;border-radius:12px;padding:14px 18px 14px 62px;margin:0 0 12px}
+.sip .guide .flow li::before{content:counter(f);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:#239B35;color:#fff;font-weight:800;text-align:center;line-height:30px;font-size:15px}
+.sip .guide .flow b{display:block;color:#102B45}
+.sip .guide .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.sip .guide .vs>div{border:1px solid #e1e8ef;border-top:6px solid #239B35;border-radius:12px;padding:14px 18px 6px}
+.sip .guide .vs>div+div{border-top-color:#17407a}
+.sip .guide .vs h3{margin:0 0 8px}
+.sip .guide .compare{overflow-x:auto;margin:20px 0}
+.sip .guide .compare table{margin:0}
+.sip .guide .guide-cta{background:#102B45;color:#fff;border-radius:14px;padding:26px 22px;text-align:center;margin:38px 0}
+.sip .guide .guide-cta h2{color:#fff;margin:0 0 8px;padding:0}
+.sip .guide .guide-cta p{color:#dbe7f5}
+.sip .guide .guide-cta a{display:inline-block;background:#E6640F;color:#fff;font-weight:700;padding:13px 28px;border-radius:10px;text-decoration:none}
+.sip .guide .guide-cta a:hover{background:#C9550A}
+.sip .guide .sources{font-size:14px;border-top:1px solid #e1e8ef;margin-top:32px;padding-top:6px}
+.sip .guide .sources h2,.sip .guide .related h2{font-size:18px}
+.sip .guide .cards{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.sip .guide .cards li{margin:0;border:1px solid #e1e8ef;border-radius:12px;padding:16px 18px}
+.sip .guide .cards a{display:block;font-size:17px;margin-bottom:4px}
+.sip .guide .cards span{font-size:14px;color:#55687e;display:block;line-height:1.55}
+@media (max-width:620px){
+.sip .sp-card.guide{padding:24px 18px}
+.sip .guide .answer{font-size:17px;line-height:1.55;padding:13px 15px}
+.sip .guide .bars li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.sip .guide .bars .track{grid-column:1/-1;grid-row:2}
+.sip .guide .compare table{font-size:13px}
+.sip .guide .compare th,.sip .guide .compare td{padding:8px 6px}
+}
