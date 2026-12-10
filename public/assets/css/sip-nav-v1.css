@@ -1,0 +1,20 @@
+/* Header menu: home, guides and information pages */
+.sip .se-top .wrap{position:relative}
+.sip .nx{display:flex;align-items:center;gap:28px}
+.sip .nx a{font-size:15px;font-weight:600;color:#12263a;text-decoration:none;white-space:nowrap}
+.sip .nx a:hover{color:#1b7a2a;text-decoration:underline}
+.sip .nx a.nx-cta,.sip .nx-m a.nx-cta{background:#E6640F;color:#fff;font-weight:700;padding:11px 20px;border-radius:9px;text-decoration:none}
+.sip .nx a.nx-cta:hover,.sip .nx-m a.nx-cta:hover{background:#C9550A;color:#fff}
+.sip .nx-m{display:none}
+@media (max-width:980px){
+.sip .nx{display:none}
+.sip .nx-m{display:block;margin:0;padding:0;border:0;background:none}
+.sip .se-top .se-wm .se-wt b{white-space:nowrap;font-size:17px}
+.sip .nx-m summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;margin:0;font-size:14px;line-height:1.3;font-weight:700;color:#12263a;border:2px solid #d5dfe8;border-radius:8px;padding:7px 12px!important;white-space:nowrap}
+.sip .nx-m summary::-webkit-details-marker{display:none}
+.sip .nx-m summary:after{content:"\2630"!important;position:static!important;float:none;margin:0!important;padding:0;width:auto;height:auto;font-size:14px!important;line-height:1;color:inherit!important;transform:none!important}
+.sip .nx-m[open] summary:after{content:"\2715"!important}
+.sip .nx-m div{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;background:#fff;border-bottom:3px solid #239B35;box-shadow:0 14px 24px rgba(15,33,51,.16);padding:6px 20px 18px;display:flex;flex-direction:column}
+.sip .nx-m a{font-size:17px;font-weight:600;color:#12263a;text-decoration:none;padding:13px 0;border-bottom:1px solid #e6edf3}
+.sip .nx-m a.nx-cta{text-align:center;margin-top:14px;border:0;padding:15px 20px}
+}
