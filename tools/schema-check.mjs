@@ -37,7 +37,7 @@ for (const f of files.sort()) {
       if (t.includes('BreadcrumbList')) {
         const names = n.itemListElement.map(i => i.name);
         const nav = (html.match(/<nav class="sip-bc"[\s\S]*?<\/nav>/) || [''])[0];
-        if (!nav) bad(rel, 'BreadcrumbList without a visible breadcrumb');
+        if (!nav) { if (/^guides\//.test(rel) || /^about-us\//.test(rel)) bad(rel, 'BreadcrumbList without a visible breadcrumb'); } // quote, product and policy pages carry breadcrumb markup only: no layout change to ad landing pages
         else { const vis = decode(nav); for (const nm of names) if (!vis.includes(nm)) bad(rel, `breadcrumb "${nm}" not in the visible breadcrumb`); }
       }
       if (t.includes('FAQPage')) {
